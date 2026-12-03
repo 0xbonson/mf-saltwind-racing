@@ -1,61 +1,112 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
+// SALTWIND tuning, palette and the few fixed facts the whole game agrees on.
+// World units are roughly pixels at camera zoom 1; speeds are world units per second.
 
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
-
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
+export const VIEW = { width: 1280, height: 720 };
 export const STEP = 1 / 60;
+export const KMH = 0.68; // world speed -> the number on the speedometer
+export const LAPS = 3;
 
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
+export const TRACK = {
+  halfWidth: 76,
+  curb: 9,
+  barrierGap: 18,
+  samplesPerSegment: 24,
+  checkpoints: 8,
 };
 
-export const LIVES = 3;
-
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
+export const CAR = {
+  length: 46,
+  width: 23,
+  radius: 17,
+  maxSpeed: 430,
+  reverseSpeed: 105,
+  accel: 318,
+  brake: 540,
+  reverseAccel: 170,
+  rolling: 20,
+  drag: 0.72,
+  steerRate: 2.7,
+  steerGrip: 0.82,
+  driftSteer: 1.65,
+  grip: 8.5,
+  driftGrip: 1.55,
+  nitroAccel: 470,
+  nitroMax: 100,
+  nitroDrain: 31,
+  nitroRegen: 2.4,
+  driftBoost: 150,
+  wallBounce: 0.34,
 };
 
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
-};
-
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
+export const CAR_PROFILES = [
+  { name: 'SALTWIND', color: '#6fe7dd', accent: '#d8fff8', grid: 4 },
+  { name: 'MIRAGE', color: '#ff6f7d', accent: '#ffd3d8', grid: 1 },
+  { name: 'DUNE', color: '#ffc857', accent: '#fff0bf', grid: 2 },
+  { name: 'TIDE', color: '#b28dff', accent: '#e4d8ff', grid: 3 },
+];
 
 export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
+  ink: '#0b0b18',
+  panel: 'rgba(13, 12, 28, 0.78)',
+  panelEdge: 'rgba(255, 225, 180, 0.18)',
+  text: '#fff4df',
+  muted: '#b9aecb',
+  dim: '#7d7395',
+  skyTop: '#080a1c',
+  skyMid: '#352343',
+  skyLow: '#9b4b63',
+  skyGlow: '#ff9d6b',
+  sun: '#ffd49a',
+  sea: '#102d3c',
+  seaDeep: '#091c2e',
+  seaShine: '#6ec6c7',
+  sand: '#7b513f',
+  dune: '#4b3040',
+  duneLit: '#875a4d',
+  salt: '#b9a49a',
+  asphalt: '#282633',
+  asphaltDark: '#1d1c28',
+  centre: '#f7dba0',
+  curbCream: '#f5d9a8',
+  curbRed: '#c8484e',
+  barrier: '#191722',
+  barrierLight: '#4e4860',
+  neon: '#ffbd6a',
+  cyan: '#6fe7dd',
+  coral: '#ff6f7d',
+  amber: '#ffc857',
+  violet: '#b28dff',
+  green: '#a6f28a',
+  gold: '#ffd166',
+  silver: '#cfd6e6',
+  bronze: '#d58a56',
+  white: '#fffaf0',
 };
 
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+export const FONT = '"Trebuchet MS", "Avenir Next", system-ui, sans-serif';
+export const VIEWPORT = VIEW;
+export const KMH_PER_PX = KMH;
+export const TOTAL_LAPS = LAPS;
+export const FONT_FAMILY = FONT;
+export const MONO = '"SFMono-Regular", "Cascadia Mono", "Roboto Mono", monospace';
 
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
+/** The circuit is a closed hand-built ribbon: a coastal start straight, a dune hairpin and a sea-side chicane. */
+export const CONTROL_POINTS = [
+  [-560, 220],
+  [-120, 235],
+  [280, 210],
+  [620, 150],
+  [815, -40],
+  [850, -300],
+  [670, -520],
+  [390, -560],
+  [150, -470],
+  [-30, -300],
+  [-190, -330],
+  [-340, -500],
+  [-600, -520],
+  [-790, -390],
+  [-830, -120],
+];
+
+export const LIGHTHOUSE = { x: 1000, y: -700, beamLength: 1750, beamWidth: 0.52 };
