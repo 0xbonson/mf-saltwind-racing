@@ -1,8 +1,8 @@
 // The four deterministic poses the screenshot driver asks for. Each one stages a
 // full world state, then main paints it twice and sets window.__shotReady.
 
-import { CAR_PROFILES, LAPS, LIGHTHOUSE, KMH } from './config.js';
-import { placeCar, spawnSparks } from './car.js';
+import { LAPS, LIGHTHOUSE, KMH } from './config.js';
+import { placeCar } from './car.js';
 import { placeCamera } from './camera.js';
 import { stageResults, spawnConfetti } from './race.js';
 

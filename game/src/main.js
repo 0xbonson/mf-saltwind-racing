@@ -81,6 +81,7 @@ function run() {
 
   function frame(now) {
     requestAnimationFrame(frame);
+    // Clamp frame delta to avoid large catch-up bursts after tab switches.
     accumulator += Math.min((now - last) / 1000, 0.25);
     last = now;
     handleActions();

@@ -1,10 +1,10 @@
 // The race director: grid, countdown, ordered checkpoints, lap times, positions,
 // the finish and the results. It advances every car once per fixed step.
 
-import { CAR_PROFILES, LAPS, CAR } from './config.js';
-import { createCar, placeCar, collideCars, updateParticles } from './car.js';
+import { CAR_PROFILES, LAPS } from './config.js';
+import { createCar, placeCar, collideCars, updateParticles, stepCar } from './car.js';
 import { createAI, driveAI } from './ai.js';
-import { createCamera, updateCamera } from './camera.js';
+import { createCamera, placeCamera, updateCamera } from './camera.js';
 import { createTrack } from './track.js';
 
 export function createWorld(seed, rng) {
@@ -44,6 +44,9 @@ export function createWorld(seed, rng) {
     flash: 0,
   };
   resetGrid(world);
+  placeCamera(world, track.length - 265, 70, 0.81);
+  const view = track.at(track.length - 195);
+  world.camera.angle = Math.atan2(view.ty, view.tx);
   return world;
 }
 
@@ -80,8 +83,6 @@ export function resetGrid(world) {
   world.particles.length = 0;
   world.marks.length = 0;
   world.confetti.length = 0;
-  world.race.phase = 'countdown';
-  world.race.countdown = 3;
   world.race.raceTime = 0;
   world.race.position = 4;
   world.race.results = [];
@@ -89,7 +90,6 @@ export function resetGrid(world) {
   world.race.messageTime = 0;
   world.shake = 0;
   world.flash = 0;
-  world.scene = 'race';
 }
 
 export function beginRace(world) {
@@ -102,6 +102,8 @@ export function beginRace(world) {
   world.camera.look = 120;
   world.camera.shake = 0;
   world.race.phase = 'countdown';
+  world.race.countdown = 3;
+  world.scene = 'race';
 }
 
 export function updateRace(world, dt, input) {
@@ -126,7 +128,7 @@ export function updateRace(world, dt, input) {
     const playerControls = input.controls();
     for (const car of world.cars) {
       const controls = car.isPlayer ? playerControls : driveAI(world, car, dt);
-      stepCarControlled(world, car, controls, dt);
+      stepCar(world, car, controls, dt);
     }
     collideCars(world);
     for (const car of world.cars) checkCheckpoints(world, car);
@@ -142,18 +144,6 @@ export function updateRace(world, dt, input) {
     updateParticles(world, dt);
     updateCamera(world, dt);
   }
-}
-
-// Kept in one place so car.js stays about a single car's physics.
-function stepCarControlled(world, car, controls, dt) {
-  const mod = car;
-  // The actual physics call is imported below to keep the director readable.
-  return applyCarStep(world, mod, controls, dt);
-}
-
-import { stepCar } from './car.js';
-function applyCarStep(world, car, controls, dt) {
-  stepCar(world, car, controls, dt);
 }
 
 function checkCheckpoints(world, car) {
@@ -267,5 +257,3 @@ export function stageResults(world, playerPlace, total, best) {
   }));
   world.race.position = playerPlace;
 }
-
-export { CAR };
