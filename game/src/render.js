@@ -54,10 +54,10 @@ export function createRenderer(canvas) {
     if (world.race.phase === 'title') {
       drawTitle(ctx, world);
     } else {
+ if (world.race.phase === 'finished') drawConfetti(world);
       drawHUD(ctx, world);
       if (world.race.phase === 'finished') {
         drawResults(ctx, world);
-        drawConfetti(world);
       }
       drawCountdown(ctx, world);
       if (world.race.phase === 'paused') drawPaused(ctx);
