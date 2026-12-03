@@ -120,7 +120,7 @@ export function stepCar(world, car, controls, dt) {
     if (car.dustTimer <= 0) {
       car.dustTimer = 0.035;
       emitDust(world, car, vLat);
-      emitSparks(world, car.x, car.y, 1, '#ffc66b');
+      spawnSparks(world, car.x, car.y, 1, '#ffc66b');
     }
     if (world.marks.length > 700) world.marks.splice(0, 80);
     const rear = rearAxle(car);
